@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "danjangomdx"
+version = "0.0.1"
+authors = [
+  { name="Dan Aukes", email="danaukes@danaukes.com" },
+]
+description = "markdown extensions for django"
+readme = "README.md"
+requires-python = ">=3"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]

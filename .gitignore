@@ -1,0 +1,3 @@
+danjangomdx.egg-info/*
+dist/*
+**/*.egg-info/*
