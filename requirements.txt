@@ -1,0 +1,6 @@
+pytz
+markdown
+python-frontmatter
+pygments
+pymdown-extensions
+#danjangomdx
