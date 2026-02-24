@@ -13,7 +13,7 @@ DEFAULT_CONFIG = {}
 
 RE_STATIC=r"""\\*\{% *static '(?P<group1>[/a-zA-Z0-9-_=.+]*)' *%\\*\}"""
 
-class StaticProcessor(Preprocessor):
+class FindReplaceProcessor(Preprocessor):
 
     def __init__(self,find,replace,*args,**kwargs):
         self.find = find
@@ -35,7 +35,7 @@ class StaticProcessor(Preprocessor):
             new_lines.append(line)
         return new_lines
 
-class StaticExtension(Extension):
+class FindReplaceExtension(Extension):
     def __init__(self, *args, **kwargs):
 
         self.config = {
@@ -51,7 +51,7 @@ class StaticExtension(Extension):
         find=self.getConfig('find')
         replace=self.getConfig('replace')
 
-        md.preprocessors.register(StaticProcessor(find,replace),'static_processor',200)
+        md.preprocessors.register(FindReplaceProcessor(find,replace),'static_processor',200)
         
 def makeExtension(*args, **kwargs):
-    return StaticExtension(*args, **kwargs)
+    return FindReplaceExtension(*args, **kwargs)

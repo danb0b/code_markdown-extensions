@@ -3,4 +3,4 @@ markdown
 python-frontmatter
 pygments
 pymdown-extensions
-#danjangomdx
+twine
