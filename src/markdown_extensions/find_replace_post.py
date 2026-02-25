@@ -25,11 +25,11 @@ class FindReplaceProcessor(Postprocessor):
             m = re.search(FIND, line)
             if not not m:
                 newline = self.replace_static(line)
-                print(line,newline)
+                # print(line,newline)
                 line= newline
             new_lines.append(line)
         textout = '\n'.join(new_lines)
-        print(textout)
+        # print(textout)
         return textout
 
 
@@ -38,7 +38,9 @@ class FindReplaceExtension(Extension):
 
         self.config = {
             'find': [FIND,'REGEX search string'],
-            'replace': [r'\g<group1>','the replacement string']
+            'replace': [r'\g<group1>','the replacement string'],
+            'priority': [200,'priority'],
+            'name': [200,'name'],
         }
 
         super().__init__(*args, **kwargs)
@@ -48,8 +50,10 @@ class FindReplaceExtension(Extension):
 
         find=self.getConfig('find')
         replace=self.getConfig('replace')
+        priority=self.getConfig('priority')
+        name=self.getConfig('name')
 
-        md.postprocessors.register(FindReplaceProcessor(find,replace),'static_processor',200)
+        md.postprocessors.register(FindReplaceProcessor(find,replace),name,priority)
         
 def makeExtension(*args, **kwargs):
     return FindReplaceExtension(*args, **kwargs)
