@@ -1,3 +1,5 @@
 danjangomdx.egg-info/*
 dist/*
 **/*.egg-info/*
+*.pyc
+.venv/*

@@ -1,12 +1,5 @@
 from markdown import Extension
-import xml.etree.ElementTree as etree
-import copy
-import html
-
-from markdown import Extension
 from markdown.preprocessors import Preprocessor
-from markdown import util as md_util
-import xml.etree.ElementTree as etree
 import re
 
 DEFAULT_CONFIG = {}
@@ -27,10 +20,10 @@ class FindReplaceProcessor(Preprocessor):
     def run(self,lines):
         new_lines = []
         for line in lines:
-            m = re.search(RE_STATIC, line)
+            m = re.search(self.find, line)
             if not not m:
                 newline = self.replace_static(line)
-                print(line,newline)
+                # print(line,newline)
                 line= newline
             new_lines.append(line)
         return new_lines
@@ -40,7 +33,9 @@ class FindReplaceExtension(Extension):
 
         self.config = {
             'find': [RE_STATIC,'REGEX search string'],
-            'replace': [r'\g<group1>','the replacement string']
+            'replace': [r'\g<group1>','the replacement string'],
+            'priority': [200,'priority'],
+            'name': [200,'name'],
         }
 
         super().__init__(*args, **kwargs)
@@ -50,8 +45,10 @@ class FindReplaceExtension(Extension):
 
         find=self.getConfig('find')
         replace=self.getConfig('replace')
+        priority=self.getConfig('priority')
+        name=self.getConfig('name')
 
-        md.preprocessors.register(FindReplaceProcessor(find,replace),'static_processor',200)
+        md.preprocessors.register(FindReplaceProcessor(find,replace),name,priority)
         
 def makeExtension(*args, **kwargs):
     return FindReplaceExtension(*args, **kwargs)
