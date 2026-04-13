@@ -4,7 +4,6 @@ import re
 
 DEFAULT_CONFIG = {}
 
-RE_STATIC=r"""\\*\{% *static '(?P<group1>[/a-zA-Z0-9-_=.+]*)' *%\\*\}"""
 
 class FindReplaceProcessor(Preprocessor):
 
@@ -32,8 +31,8 @@ class FindReplaceExtension(Extension):
     def __init__(self, *args, **kwargs):
 
         self.config = {
-            'find': [RE_STATIC,'REGEX search string'],
-            'replace': [r'\g<group1>','the replacement string'],
+            'find': [r"""(?P<group1>foo)""",'REGEX search string'],
+            'replace': [r"""\g<group1>bar""",'the replacement string'],
             'priority': [200,'priority'],
             'name': [200,'name'],
         }
