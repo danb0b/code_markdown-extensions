@@ -1,7 +1,16 @@
 ## Dan's Django/Markdown Extensions (danjangomdx)
 
-A repository of handy reusable extensions for python markdown
+A repository of handy reusable extensions for python markdown.
 
+Static site generators like mkdocs/material have similar functionality, but they didn't back-port that functionality into a reusable markdown processor/extension, only project-specific plugins.
+
+## Tools
+
+Here are my tools
+
+1. a preprocessor find/replace tool to scan your markdown and replace it before it hits the main processor.  
+1. a post-processor find/replace tool that does the same thing after it's been converted to html
+1. a tree-processor to find images and wrap them in a basic glightbox wrapper.
 
 ## External Resources
 
