@@ -1,17 +1,26 @@
 [build-system]
-requires = ["setuptools"]
+requires = ["setuptools","wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "danjangomdx"
-version = "0.0.7"
+version = "0.0.8"
+description = "Handy resuable extensions for python-markdown"
 authors = [
   { name="Dan Aukes", email="danaukes@danaukes.com" },
 ]
-description = "markdown extensions for django"
 readme = "README.md"
 requires-python = ">=3"
+license = "GPL-3.0-only"
+license-files = ["LICENSE"]
 classifiers = [
-    "Programming Language :: Python :: 3",
-    "Operating System :: OS Independent",
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: OS Independent",
 ]
+dependencies = ["markdown"]
+
+[project.urls]
+Homepage = "https://github.com/danb0b/code_markdown-extensions" 
+Repository = "https://github.com/danb0b/code_markdown-extensions"

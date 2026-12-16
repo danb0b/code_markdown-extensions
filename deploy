@@ -1,4 +1,4 @@
 #!/usr/bin/bash
-rm -rf dist danjangomdx.egg-info src/danjangomdx.egg-info
-python3 -m build
+rm -rf dist *.egg-info src/*.egg-info
+python3 -m build && \
 python3 -m twine upload dist/*
